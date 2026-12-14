@@ -1,0 +1,37 @@
+/* iFalmouth hero: looping video banner, adapted from the Cape Island Café banner (v2). Scoped to .ifh */
+.ifh{--ifh-ease:cubic-bezier(.22,.7,.2,1);position:relative;overflow:hidden;isolation:isolate;aspect-ratio:2.4/1;min-height:380px;max-height:600px;width:100%;display:flex;align-items:center;justify-content:flex-start;padding:0 clamp(22px,4.5vw,72px);background:#bcd9e6;color:var(--ink)}
+.ifh__media{position:absolute;left:0;right:0;top:-10%;bottom:-10%;z-index:-2;will-change:transform}
+.ifh__media video,.ifh__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;display:block}
+.ifh__media picture{display:contents}
+.ifh__shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(10,27,51,.55) 0%,rgba(10,27,51,.2) 45%,rgba(10,27,51,0) 70%)}
+.ifh__panel{max-width:560px;padding:24px 26px 20px;border-radius:22px;background:rgba(255,255,255,.82);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 40px -14px rgba(10,27,51,.45);opacity:0;transform:translateY(12px);animation:ifh-pop 1s var(--ifh-ease) .4s forwards;will-change:transform,opacity}
+.ifh__logo{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ifh__logo img{width:54px;height:54px}
+.ifh__logo b{font-family:var(--head);font-size:1.5rem;color:var(--navy);line-height:1}
+.ifh__logo b em{font-style:normal;color:var(--teal)}
+.ifh__logo i{display:block;font-style:normal;font-family:var(--head);font-size:.62rem;letter-spacing:.3em;color:var(--muted);margin-top:4px}
+@keyframes ifh-pop{to{opacity:1;transform:none}}
+.ifh-ticker{position:relative;height:2.9em;overflow:hidden;font-size:1.02rem;font-weight:700;color:var(--ink);display:flex;align-items:center}
+.ifh-ticker::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,200,69,.3);margin:0 12px 0 4px}
+.ifh-ticker__track{position:relative;flex:1;height:100%}
+.ifh .ifh-ticker__item{position:absolute;inset:0;display:flex;align-items:center;line-height:1.3;opacity:0;transform:translateY(70%);transition:opacity .6s var(--ifh-ease),transform .6s var(--ifh-ease)}
+.ifh .ifh-ticker__item.is-on{opacity:1;transform:none}
+.ifh .ifh-ticker__item.is-off{opacity:0;transform:translateY(-70%)}
+.ifh-dots{display:flex;gap:6px;margin:8px 0 14px 26px}
+.ifh-dots i{width:16px;height:3px;border-radius:2px;background:rgba(20,33,61,.18);transition:background .4s,width .4s}
+.ifh-dots i.on{background:var(--teal);width:26px}
+.ifh__ctas{display:flex;gap:10px;flex-wrap:wrap}
+.ifh__meta{margin-top:12px;font-size:.85rem;color:var(--muted)}
+.ifh__meta a{font-weight:700;color:var(--navy);text-decoration:none}
+@media (max-width:1100px) and (min-width:768px){.ifh{aspect-ratio:auto;height:440px}}
+@media (max-width:767px){
+  .ifh{aspect-ratio:auto;min-height:0;max-height:none;height:auto;display:block;padding:0 0 16px;background:var(--night)}
+  .ifh__stage{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;z-index:0;isolation:isolate}
+  .ifh__media{top:-8%;bottom:-8%}
+  .ifh__shade{background:linear-gradient(180deg,rgba(10,27,51,0) 60%,rgba(10,27,51,.5) 100%)}
+  .ifh__panel{margin:-34px 12px 0;position:relative;z-index:1;padding:18px;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:none}
+  .ifh__ctas{display:grid;grid-template-columns:1fr 1fr}
+  .ifh__ctas .btn-sun{grid-column:1/-1}
+}
+@media (min-width:768px){.ifh__stage{display:contents}}
+@media (prefers-reduced-motion:reduce){.ifh__media video{display:none!important}.ifh__panel{animation:none!important;opacity:1;transform:none}.ifh .ifh-ticker__item{transition:none}}
