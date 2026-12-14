@@ -9,6 +9,7 @@
 }
 html.big{--fs:21px}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px);font-size:var(--fs)}
 body{font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;padding-bottom:84px}
 @media (min-width:981px){body{padding-bottom:0}}
