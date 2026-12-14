@@ -90,6 +90,34 @@
     </div>
   </section>
 
+  <section class="sec tint" id="fare-estimate" aria-labelledby="fare-estimate-title">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Know before you ride</span><h2 id="fare-estimate-title">Fare estimate</h2><div class="rule"><i></i></div><p>Enter your pickup and drop-off address to see an estimated fare for your trip.</p></div>
+      <form class="fe-card" data-fare-estimator novalidate>
+        <div class="fe-grid">
+          <div class="fe-field">
+            <label for="fe-pickup">Pickup address</label>
+            <input id="fe-pickup" data-fe-pickup type="text" autocomplete="street-address" placeholder="e.g. 100 Ter Heun Dr, Falmouth, MA" enterkeyhint="next">
+            <button type="button" class="fe-locate" data-fe-locate>&#9678; Use my location</button>
+          </div>
+          <div class="fe-field">
+            <label for="fe-dropoff">Drop-off address</label>
+            <input id="fe-dropoff" data-fe-dropoff type="text" autocomplete="off" placeholder="e.g. Woods Hole ferry terminal, Woods Hole, MA" enterkeyhint="go">
+          </div>
+        </div>
+        <div class="fe-field fe-manual" data-fe-manual hidden>
+          <label for="fe-miles">Trip distance in miles</label>
+          <input id="fe-miles" data-fe-miles type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 4">
+        </div>
+        <label class="fe-check"><input type="checkbox" data-fe-discount> <span>Transportation insecurity discount (25% off)</span></label>
+        <div class="fe-actions"><button type="submit" class="btn btn-teal fe-go" data-fe-go>Get estimate</button></div>
+        <p class="fe-status" data-fe-status role="status" aria-live="polite"></p>
+        <div class="fe-result" data-fe-result aria-live="polite" hidden></div>
+        <p class="fe-fine">Estimate only; final fare by meter. Addresses are looked up with OpenStreetMap.</p>
+      </form>
+    </div>
+  </section>
+
   <section class="sec" id="how">
     <div class="wrap">
       <div class="sec-head"><span class="kicker">Simple as 1-2-3-4</span><h2>How it works</h2><div class="rule"><i></i></div></div>
@@ -398,6 +426,8 @@
 <script src="assets/config.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/fare-core.js" defer></script>
+<script src="assets/fare-widget.js" defer></script>
 <script src="assets/chat.js" defer></script>
 </body>
 </html>
