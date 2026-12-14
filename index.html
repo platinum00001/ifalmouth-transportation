@@ -111,6 +111,14 @@
         <button class="btn btn-teal" id="calc-book" type="button">Book this</button>
         <p class="out" id="calc-out" aria-live="polite">Pick two stops to see the price.</p>
       </div>
+      <div class="calc" id="estimate" style="grid-template-columns:1fr 1fr 1fr auto">
+        <div class="field"><label for="est-from">Pickup</label><select id="est-from"></select></div>
+        <div class="field"><label for="est-to">Destination</label><select id="est-to"></select></div>
+        <div class="field"><label for="est-mi">Trip miles <span class="hint">(from the stops, or type your own)</span></label><input id="est-mi" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 4"></div>
+        <button class="btn btn-sun" id="est-go" type="button">Get estimate</button>
+        <div class="checks" style="grid-column:1/-1"><label><input type="checkbox" id="est-ti">I’m experiencing transportation insecurity (25% off)</label></div>
+        <p class="out" id="est-out" aria-live="polite">Tap Get estimate for a quick price for any trip, including addresses that are not on our list.</p>
+      </div>
       <div class="ride-tabs" role="group" aria-label="Filter rides">
         <button type="button" data-cat="all" aria-pressed="true">All rides</button>
         <button type="button" data-cat="medical" aria-pressed="false">Medical & Appointments</button>

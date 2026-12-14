@@ -140,7 +140,7 @@ section.tint{background:var(--sea)}
 .calc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;max-width:980px;margin:0 auto 40px;box-shadow:0 10px 30px -18px rgba(11,37,69,.4)}
 .calc .out{grid-column:1/-1;font-size:1.05rem}
 .calc .out b{font-family:var(--head);font-size:1.5rem;color:var(--navy)}
-@media (max-width:760px){.calc{grid-template-columns:1fr}}
+@media (max-width:760px){.calc,.calc#estimate{grid-template-columns:1fr!important}}
 
 /* forms */
 .field{display:flex;flex-direction:column;gap:6px}
