@@ -62,23 +62,6 @@
     var cbk = $('#calc-book'); if (cbk) cbk.addEventListener('click', function () { location.href = 'book.html?from=' + ca.value + '&to=' + cb.value; });
   }
 
-  /* fare estimate: dollar result only (rate is applied internally, never displayed) */
-  var ea = $('#est-from'), eb = $('#est-to'), em = $('#est-mi'), eo = $('#est-out');
-  if (ea && eb && em) {
-    var blank = function (s) { var o = document.createElement('option'); o.value = ''; o.textContent = 'Choose a place (optional)'; s.insertBefore(o, s.firstChild); s.selectedIndex = 0; };
-    fillStops(ea); fillStops(eb); blank(ea); blank(eb);
-    var syncMi = function () { var q = ea.value && eb.value ? quote(ea.value, eb.value) : null; if (q) em.value = q.mi.toFixed(1); };
-    ea.addEventListener('change', syncMi); eb.addEventListener('change', syncMi);
-    $('#est-ti').addEventListener('change', function () { eo.textContent = ''; });
-    $('#est-go').addEventListener('click', function () {
-      var mi = parseFloat(em.value);
-      if (!(mi > 0)) { eo.textContent = 'Pick two places or type the trip miles first.'; return; }
-      var cents = Math.round((3 + 3.75 * mi) * 100), off = $('#est-ti').checked;
-      if (off) cents = Math.round(cents * 0.75);
-      eo.innerHTML = '<b>' + money(cents / 100) + '</b> est. ' + (off ? 'with 25% community discount' : '· final fare by meter');
-    });
-  }
-
   /* Supabase insert (anon, insert-only) */
   function save(table, row) {
     return fetch(C.supabaseUrl + '/rest/v1/' + table, { method: 'POST', headers: { apikey: C.supabaseKey, Authorization: 'Bearer ' + C.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) })
