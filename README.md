@@ -1,4 +1,4 @@
-# iFalmouth Transportation
+# Falmouth Transport
 
 Affordable door-to-door rides between known destinations in and around Falmouth, MA, priced up to 25% below the standard Town of Falmouth taxi meter. Forked in structure and polish from capeislandcafe.com (video banner, sticky header, sectioned layout, chat bubble, one-file Square link map), restyled with its own transport brand.
 
@@ -9,11 +9,22 @@ Affordable door-to-door rides between known destinations in and around Falmouth,
 ## Change things
 | What | Where |
 |---|---|
-| Phone, text number, hours (PLACEHOLDERS) | `assets/config.js` |
+| Phone (774) 247-5263, text number, hours | `assets/config.js` |
+| Logo | replace `img/logo.svg` (or `img/logo.png`) with the new logo; see below |
 | Square payment link(s) | `assets/config.js` → `payUrl`, `routePayLinks` |
 | Stops, routes, prices | `assets/data.js` (generated; prices = Falmouth meter x 0.75 rounded up to $0.25). Ride cards in `index.html` are static copies of the same data. |
 | Chatbot answers | `assets/chat.js` (rule-based, no API key) |
 | Hero video | `assets/hero/` (hero-desktop.mp4/.webm 1280x720, hero-mobile.mp4 720x540, posters) |
+
+## Swap the logo
+A new navy/teal car-icon logo (from the flyer) will be provided. **Replace `img/logo.svg` (or `img/logo.png`) with the new logo.**
+- Easiest: save the new logo as `img/logo.svg`, overwriting the old one. Every header, footer, chat bubble and the favicon pick it up.
+- PNG instead: add `img/logo.png` (square, at least 192x192, transparent background) and set `logoSrc: 'img/logo.png'` in `assets/config.js`.
+- Also regenerate `img/apple-touch-icon.png` (180x180) from the new logo.
+- The current mark is a stylized lowercase "i" from the old name, so it should be replaced when the new logo arrives.
+
+## Repo name
+The brand is now Falmouth Transport. The repo and URL still say `ifalmouth-transportation` so the live link keeps working. The repo can be renamed later (GitHub redirects the repo, but the Pages URL changes, so update links when you do).
 
 ## Swap the background video
 1. Export a muted 6–10 s seamless loop, 1280x720 MP4 (H.264), under ~5 MB. Optional: a WebM copy and a 4:3 mobile crop (720x540).

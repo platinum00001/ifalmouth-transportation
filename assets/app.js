@@ -1,4 +1,4 @@
-/* iFalmouth Transportation: site behavior (nav, text size, phone/pay links, rides filter, fare calculator, forms). No libraries. */
+/* Falmouth Transport: site behavior (nav, text size, phone/pay links, rides filter, fare calculator, forms). No libraries. */
 (function () {
   var C = window.IFAL || {}, D = window.IFAL_DATA || { stops: {}, routes: [], matrix: {} }, F = window.IFAL_FARE;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -16,6 +16,11 @@
   function setBig(v) { big = v; document.documentElement.classList.toggle('big', v); $$('.textsize').forEach(function (b) { b.setAttribute('aria-pressed', String(v)); }); try { localStorage.setItem('ifal-big', v ? '1' : '0'); } catch (e) {} }
   setBig(big); $$('.textsize').forEach(function (b) { b.addEventListener('click', function () { setBig(!big); }); });
 
+  /* logo from config (swap the file or change logoSrc in assets/config.js) */
+  if (C.logoSrc && C.logoSrc !== 'img/logo.svg') {
+    $$('img[data-logo]').forEach(function (i) { i.src = C.logoSrc; });
+    $$('link[data-logo-icon]').forEach(function (l) { l.href = C.logoSrc; l.removeAttribute('type'); });
+  }
   /* phone + pay links from config */
   $$('[data-tel]').forEach(function (a) { a.href = 'tel:' + C.phoneTel; if (a.hasAttribute('data-show')) a.querySelector('[data-num]') ? a.querySelector('[data-num]').textContent = C.phoneDisplay : null; });
   $$('[data-sms]').forEach(function (a) { a.href = 'sms:' + C.smsTel; });
@@ -56,7 +61,7 @@
     fillStops(ca); fillStops(cb); cb.selectedIndex = 1;
     var run = function () {
       var q = quote(ca.value, cb.value);
-      co.innerHTML = q ? 'Typical meter fare <s>' + money(q.typical) + '</s> · <b>iFalmouth ' + money(q.price) + '</b> one way <span class="save">Save ' + q.save + '%</span> · about ' + q.mi.toFixed(1) + ' miles' : 'Pick two different stops to see the price.';
+      co.innerHTML = q ? 'Typical meter fare <s>' + money(q.typical) + '</s> · <b>Falmouth Transport ' + money(q.price) + '</b> one way <span class="save">Save ' + q.save + '%</span> · about ' + q.mi.toFixed(1) + ' miles' : 'Pick two different stops to see the price.';
     };
     ca.addEventListener('change', run); cb.addEventListener('change', run); run();
     var cbk = $('#calc-book'); if (cbk) cbk.addEventListener('click', function () { location.href = 'book.html?from=' + ca.value + '&to=' + cb.value; });

@@ -1,4 +1,4 @@
-/* iFalmouth hero banner: adapted from the Cape Island Café banner script. Self-contained. */
+/* Falmouth Transport hero banner: adapted from the Cape Island Café banner script. Self-contained. */
 (function () {
   var hero = document.getElementById('ifh'); if (!hero) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');

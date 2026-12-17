@@ -1,4 +1,4 @@
-/* iFalmouth Transportation: rule-based ride helper. No API key, nothing leaves the browser. */
+/* Falmouth Transport: rule-based ride helper. No API key, nothing leaves the browser. */
 (function () {
   var C = window.IFAL || {}, D = window.IFAL_DATA || { stops: {}, routes: [] };
   var money = function (n) { return '$' + n.toFixed(2); };
@@ -69,7 +69,7 @@
   launch.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span>Ask about a ride</span>';
   var box = document.createElement('section');
   box.className = 'chat'; box.id = 'ifal-chat'; box.setAttribute('aria-label', 'Ride helper chat'); box.setAttribute('role', 'dialog');
-  box.innerHTML = '<header><img src="img/logo.svg" alt=""><div><b>iFalmouth ride helper</b><small>Instant answers · a person is a call away</small></div><button type="button" aria-label="Close chat">×</button></header>' +
+  box.innerHTML = '<header><img data-logo src="' + ((window.IFAL && window.IFAL.logoSrc) || 'img/logo.svg') + '" alt=""><div><b>Falmouth Transport ride helper</b><small>Instant answers · a person is a call away</small></div><button type="button" aria-label="Close chat">×</button></header>' +
     '<div class="log" aria-live="polite"></div>' +
     '<div class="chips"></div>' +
     '<form><label class="sr-only" for="ifal-chat-in">Type your question</label><input id="ifal-chat-in" autocomplete="off" placeholder="e.g. Senior center to the hospital"><button type="submit">Send</button></form>';
@@ -81,7 +81,7 @@
     var b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.addEventListener('click', function () { ask(c); }); chips.appendChild(b);
   });
   var greeted = false;
-  function open(v) { box.classList.toggle('open', v); launch.hidden = v; launch.setAttribute('aria-expanded', String(v)); if (v) { if (!greeted) { greeted = true; add('Hi! I am the iFalmouth ride helper. Ask me about prices, places we go, hours, who qualifies or how to book.', 'bot'); } input.focus(); } else launch.focus(); }
+  function open(v) { box.classList.toggle('open', v); launch.hidden = v; launch.setAttribute('aria-expanded', String(v)); if (v) { if (!greeted) { greeted = true; add('Hi! I am the Falmouth Transport ride helper. Ask me about prices, places we go, hours, who qualifies or how to book.', 'bot'); } input.focus(); } else launch.focus(); }
   launch.addEventListener('click', function () { open(true); });
   box.querySelector('header button').addEventListener('click', function () { open(false); });
   box.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
