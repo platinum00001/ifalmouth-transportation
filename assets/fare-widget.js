@@ -26,7 +26,7 @@
       var f = C.fare(last.miles, disc.checked);
       var mi = (Math.round(last.miles * 10) / 10).toFixed(1);
       var html = '<div class="fe-price">';
-      if (f.discountApplied) {
+      if (f.discountApplied && f.discounted < f.full) {
         html += '<s class="fe-was"><span class="fe-sr">Original estimate </span>' + money(f.full) + '</s> <b class="fe-now">' + money(f.discounted) + "</b>";
       } else {
         html += '<b class="fe-now">' + money(f.full) + "</b>";
@@ -34,9 +34,10 @@
       html += '<span class="fe-lbl">estimated fare</span></div>';
       html += '<p class="fe-miles">Trip distance: about ' + mi + " miles" +
         (last.source === "approx" ? " (approximate straight-line estimate)" : last.source === "manual" ? " (entered by you)" : " by road") + "</p>";
-      if (f.discountApplied) html += '<p class="fe-disc">Transportation insecurity discount (25% off) applied: you save ' + money(C.round2(f.full - f.discounted)) + ".</p>";
+      if (f.discountApplied) html += '<p class="fe-disc">Transportation insecurity discount (25% off) applied' + (f.discounted < f.full ? ': you save ' + money(C.round2(f.full - f.discounted)) : ' (the $10 minimum fare already applies)') + ".</p>";
+      if (f.minimumApplied && !(f.discountApplied && f.discounted === f.full)) html += '<p class="fe-min">$10 minimum fare applied.</p>';
       if (last.note) html += '<p class="fe-src">' + esc(last.note) + "</p>";
-      html += '<p class="fe-note">Estimate only; final fare by meter.</p>';
+      html += '<p class="fe-note">Estimate only; we confirm your fare before the ride.</p>';
       out.innerHTML = html;
       out.hidden = false;
     }

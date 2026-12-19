@@ -25,7 +25,6 @@
   $$('[data-tel]').forEach(function (a) { a.href = 'tel:' + C.phoneTel; if (a.hasAttribute('data-show')) a.querySelector('[data-num]') ? a.querySelector('[data-num]').textContent = C.phoneDisplay : null; });
   $$('[data-sms]').forEach(function (a) { a.href = 'sms:' + C.smsTel; });
   $$('[data-phone-text]').forEach(function (s) { s.textContent = C.phoneDisplay; });
-  $$('[data-hours]').forEach(function (s) { s.textContent = C.hours; });
   $$('[data-pay]').forEach(function (a) { var k = a.getAttribute('data-pay'); a.href = (C.routePayLinks && C.routePayLinks[k]) || C.payUrl; });
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 
@@ -61,7 +60,7 @@
     fillStops(ca); fillStops(cb); cb.selectedIndex = 1;
     var run = function () {
       var q = quote(ca.value, cb.value);
-      co.innerHTML = q ? 'Typical meter fare <s>' + money(q.typical) + '</s> · <b>Cape Island Transport ' + money(q.price) + '</b> one way <span class="save">Save ' + q.save + '%</span> · about ' + q.mi.toFixed(1) + ' miles' : 'Pick two different stops to see the price.';
+      co.innerHTML = q ? (q.typical > q.price ? 'Other transportation services <s>' + money(q.typical) + '</s> · ' : '') + '<b>Cape Island Transport ' + money(q.price) + '</b> one way' + (q.typical > q.price ? ' <span class="save">Save ' + q.save + '%</span>' : ' ($10 minimum fare)') + ' · about ' + q.mi.toFixed(1) + ' miles' : 'Pick two different stops to see the price.';
     };
     ca.addEventListener('change', run); cb.addEventListener('change', run); run();
     var cbk = $('#calc-book'); if (cbk) cbk.addEventListener('click', function () { location.href = 'book.html?from=' + ca.value + '&to=' + cb.value; });
@@ -88,8 +87,8 @@
     var upd = function () {
       $('#from-other').hidden = bfrom.value !== 'other'; $('#to-other').hidden = bto.value !== 'other';
       var q = quote(bfrom.value, bto.value), rtp = bf.elements.round_trip.checked;
-      qbox.innerHTML = q ? 'Your price: <b>' + money(rtp ? q.price * 2 : q.price) + '</b> ' + (rtp ? 'round trip' : 'one way') + ' (typical meter ' + money(rtp ? q.typical * 2 : q.typical) + ', save ' + q.save + '%). We confirm by phone or text before you pay.' :
-        (bfrom.value === bto.value ? 'Pick two different places.' : 'We will text or call you with a price before the ride: up to 25% below the standard Falmouth meter.');
+      qbox.innerHTML = q ? 'Your price: <b>' + money(rtp ? q.price * 2 : q.price) + '</b> ' + (rtp ? 'round trip' : 'one way') + ' ' + ((rtp ? q.typical * 2 : q.typical) > (rtp ? q.price * 2 : q.price) ? '(other transportation services ' + money(rtp ? q.typical * 2 : q.typical) + ', save ' + q.save + '%)' : '($10 minimum fare)') + '. We confirm by phone or text before you pay.' :
+        (bfrom.value === bto.value ? 'Pick two different places.' : 'We will text or call you with a price before the ride: Up to 25% off other transportation services when booked 24 hours in advance.');
       payWrap.hidden = bf.elements.pay_method.value !== 'Billed to my organization';
     };
     bf.addEventListener('change', upd); upd();
@@ -110,7 +109,7 @@
       if (!row.pickup || !row.dropoff) { status(bf, false, 'Please type the pickup and drop-off address.'); return; }
       var btn = $('button[type=submit]', bf); btn.disabled = true; btn.textContent = 'Sending…';
       save('ifal_ride_requests', row).then(function () {
-        status(bf, true, 'Thank you, ' + row.rider_name.split(' ')[0] + '! Your ride request was received. We will call or text <b>' + row.phone + '</b> to confirm the time and price. Need it sooner? Call <a href="tel:' + C.phoneTel + '">' + C.phoneDisplay + '</a>.');
+        status(bf, true, 'Thank you, ' + row.rider_name.split(' ')[0] + '! Your ride request was received. We will call or text <b>' + row.phone + '</b> to confirm the time and price. Questions? Call <a href="tel:' + C.phoneTel + '">' + C.phoneDisplay + '</a>.');
         bf.reset(); upd();
       }).catch(function () {
         status(bf, false, 'Sorry, the request did not go through. Please call or text <a href="tel:' + C.phoneTel + '">' + C.phoneDisplay + '</a> and we will book it for you.');

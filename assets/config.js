@@ -7,8 +7,9 @@ window.IFAL = {
   /* LOGO: one place. Default is img/logo.svg (white wave crest on a navy square). To swap the logo, either replace
      img/logo.svg with it (same file name, nothing else to change) or drop in img/logo.png and set logoSrc: 'img/logo.png'. */
   logoSrc: 'img/logo.svg',
-  hours: 'Mon–Sat 6 AM–8 PM · Sundays & early hospital trips by reservation', /* PLACEHOLDER hours */
-  bookAhead: 'Book at least 24 hours ahead when you can. Same-day rides when a driver is free.',
+  reservation: 'Rides by reservation only, booked at least 24 hours in advance.',
+  bookAhead: 'Rides are by reservation only, booked at least 24 hours in advance.',
+  minFare: 15,
 
   /* Square: same pattern as capeislandcafe.com (one payment link, customer enters the confirmed fare).
      INTERIM: this is the Cape Island Café catering payment link (square.link/u/9xzoenw8), used because James asked

@@ -26,43 +26,44 @@
     return hits.map(function (h) { return h.k; });
   }
   function routesFor(k) { return D.routes.filter(function (r) { return r.from === k || r.to === k; }); }
-  function rline(r) { return '<li>' + esc(D.stops[r.from].s) + ' ↔ ' + esc(D.stops[r.to].s) + ': <b>' + money(r.price) + '</b> <s>' + money(r.typical) + '</s></li>'; }
+  function rline(r) { return '<li>' + esc(D.stops[r.from].s) + ' ↔ ' + esc(D.stops[r.to].s) + ': <b>' + money(r.price) + '</b>' + (r.typical > r.price ? ' <s>' + money(r.typical) + '</s>' : '') + '</li>'; }
   function answer(q) {
     var t = ' ' + q.toLowerCase().replace(/[’']/g, '') + ' ';
     var has = function () { for (var i = 0; i < arguments.length; i++) if (t.indexOf(arguments[i]) > -1) return true; return false; };
     var stops = findStops(t);
-    if (has('human', 'person', 'agent', 'someone', 'call you', 'phone number', 'talk to')) return 'You can reach a real person here:' + handoff();
+    if (has('human', 'person', 'agent', 'someone', 'call you', 'phone number', 'talk to') && !has('qualify')) return 'You can reach a real person here:' + handoff();
     if (has('nonprofit', 'organization', 'organisation', 'agency', 'sober', 'recovery', 'treatment', 'grant', 'case manager', 'invoice', 'partner', 'program'))
       return 'We work with nonprofits, sober homes, recovery and treatment programs and agencies. Your organization opens an account, approves its clients (first name or an ID number is enough), and books rides. We bill the organization or its grant monthly and send a usage report for grant reporting. <a href="organizations.html">Set up an organization account →</a>';
     if (stops.length >= 2) {
       var q2 = window.IFAL_QUOTE && window.IFAL_QUOTE(stops[0], stops[1]);
-      if (q2) return esc(D.stops[stops[0]].n) + ' → ' + esc(D.stops[stops[1]].n) + ': <b>' + money(q2.price) + '</b> one way (typical meter ' + money(q2.typical) + ', save ' + q2.save + '%). Round trip is ' + money(q2.price * 2) + '. <a href="book.html?from=' + stops[0] + '&to=' + stops[1] + '">Book this ride →</a>';
+      if (q2) return esc(D.stops[stops[0]].n) + ' → ' + esc(D.stops[stops[1]].n) + ': <b>' + money(q2.price) + '</b> one way ' + (q2.typical > q2.price ? '(other transportation services ' + money(q2.typical) + ', save ' + q2.save + '%)' : '($10 minimum fare)') + '. Round trip is ' + money(q2.price * 2) + '. <a href="book.html?from=' + stops[0] + '&to=' + stops[1] + '">Book this ride →</a>';
     }
-    if (has('wheelchair', 'walker', 'cane', 'accessible', 'disab', 'mobility', 'help with bags', 'service animal'))
-      return 'Tell us what you need when you book: help to the door, a walker or folding wheelchair, extra time, a service animal or help with bags. Drivers wait while you get settled. If you need a ramp or lift van, call first so we can confirm one is available.' + handoff();
+    if (has('help with bags', 'bags', 'luggage', 'carry', 'service animal', 'assist', 'special needs', 'accommodat'))
+      return 'Drivers can help with bags if needed, but do not provide personal assistance. Service animals are welcome.' + handoff();
     if (has('qualify', 'eligib', 'who can', 'discount', 'low income', 'masshealth', 'insecur', 'no car', 'senior', 'veteran'))
-      return 'Our listed prices are open to everyone, and they are built for people who struggle to get around: seniors, people with disabilities, people without a car, low-income riders and anyone going to medical appointments. You do not have to show papers to book a listed ride. <a href="eligibility.html">See who qualifies →</a>';
+      return 'Our listed prices are open to everyone, and they are built for people who struggle to get around: seniors, people without a car, low-income riders and anyone going to medical appointments. You do not have to show papers to book a listed ride. <a href="eligibility.html">See who qualifies →</a>';
     if (stops.length === 1) {
       var rs = routesFor(stops[0]);
       if (rs.length) return 'Rides with ' + esc(D.stops[stops[0]].n) + ' (' + esc(D.stops[stops[0]].a) + '):<ul>' + rs.map(rline).join('') + '</ul>Need a different stop? Try the fare calculator on the <a href="index.html#rides">Rides</a> section.';
       return esc(D.stops[stops[0]].n) + ' is one of our known stops. Use the <a href="index.html#calculator">fare calculator</a> to price it from any other listed stop.';
     }
     if (has('price', 'cost', 'fare', 'how much', 'cheap', 'rate', '25', 'percent'))
-      return 'Listed rides cost up to 25% less than the standard Falmouth taxi meter for the same trip. For example:<ul>' + D.routes.slice(0, 1).concat(D.routes.filter(function (r) { return r.id === 'coa-stopshop' || r.id === 'bus-ferry' || r.id === 'coa-dialysis'; })).map(rline).join('') + '</ul>Name two places (like "senior center to Falmouth Hospital") and I will price it.';
+      return 'Up to 25% off other transportation services when booked 24 hours in advance. The minimum fare is $10 per ride, so short rides are $10. For example:<ul>' + D.routes.slice(0, 1).concat(D.routes.filter(function (r) { return r.id === 'coa-stopshop' || r.id === 'bus-ferry' || r.id === 'coa-dialysis'; })).map(rline).join('') + '</ul>Name two places (like "senior center to Falmouth Hospital") and I will price it.';
     if (has('route', 'where', 'destination', 'places', 'go to', 'stops', 'list'))
       return 'We run fixed-price rides between known places in and around Falmouth: Falmouth Hospital, Cape Cod Hospital, dialysis, the Community Health Center, CVS and Walgreens, Stop & Shop, Walmart, Mashpee Commons, the Woods Hole ferry, the Falmouth bus station, the Senior Center, the library, Gus Canty Center, Human Services and the Police Station. <a href="index.html#rides">See all rides →</a>';
-    if (has('hour', 'open', 'when', 'time', 'early', 'late', 'sunday', 'weekend')) return esc(C.hours) + '. ' + esc(C.bookAhead) + handoff();
+    if (has('minimum', 'min fare')) return 'The minimum fare is $10 per ride, including short trips.' + handoff();
+    if (has('hour', 'open', 'when', 'time', 'early', 'late', 'sunday', 'weekend', 'reserv', 'advance', 'ahead', 'same day', 'same-day')) return esc(C.bookAhead) + handoff();
     if (has('pay', 'square', 'card', 'cash', 'credit', 'debit'))
       return 'We confirm your ride first. Then you can pay by card with our secure Square payment link (you enter the confirmed fare), pay the driver with cash, or have it billed to your organization if you are referred by a partner program. <a href="pay.html">Payment options →</a>';
     if (has('book', 'reserve', 'schedule', 'appointment', 'ride', 'pick me', 'pickup', 'pick up'))
-      return 'Three ways to book: fill out the <a href="book.html">booking form</a> (about 2 minutes), call, or text us. Booking a day ahead helps us fit you in.' + handoff();
+      return 'Three ways to book: fill out the <a href="book.html">booking form</a> (about 2 minutes), call, or text us. Rides are by reservation only, booked at least 24 hours in advance.' + handoff();
     if (has('cancel', 'change', 'late')) return 'Plans change. Call or text us as soon as you can and we will move or cancel your ride. There is no fee for cancelling ahead of time.' + handoff();
     if (has('privacy', 'private', 'information', 'data', 'hipaa')) return 'We only ask for what we need to get you there: a name, a phone number and the trip. We never post rider details, and partner organizations can refer clients by first name or an ID. <a href="privacy.html">Privacy →</a>';
     if (has('free', 'ccrta', 'sealine', 'wave', 'public transit'))
-      return 'Good tip: CCRTA fixed-route buses on Cape Cod, including the Sealine between Woods Hole, Falmouth, Mashpee and Hyannis, are free to ride (capecodrta.org, 800-352-7155). We are here for door-to-door trips the bus does not cover.';
-    if (has('hello', 'hi ', 'hey', 'good morning', 'good afternoon')) return 'Hi! I can tell you prices, places we go, hours, who qualifies and how to book. Try "senior center to Stop & Shop".';
+      return 'Good tip: CCRTA fixed-route buses on Cape Cod, including the Sealine between Woods Hole, Falmouth, Mashpee and Hyannis, are free to ride (capecodrta.org, 800-352-7155). We are here for the trips the bus does not cover.';
+    if (has('hello', 'hi ', 'hey', 'good morning', 'good afternoon')) return 'Hi! I can tell you prices, places we go, reservations, who qualifies and how to book. Try "senior center to Stop & Shop".';
     if (has('thank')) return 'You are welcome! Have a good trip.';
-    return 'I did not catch that. I can help with prices, places we go, hours, who qualifies, paying and booking. Or you can talk to a person:' + handoff();
+    return 'I did not catch that. I can help with prices, places we go, reservations, who qualifies, paying and booking. Or you can talk to a person:' + handoff();
   }
   var launch = document.createElement('button');
   launch.className = 'chat-launch'; launch.type = 'button'; launch.setAttribute('aria-controls', 'ifal-chat'); launch.setAttribute('aria-expanded', 'false');
@@ -77,11 +78,11 @@
   var log = box.querySelector('.log'), input = box.querySelector('input'), chips = box.querySelector('.chips');
   function add(html, who) { var m = document.createElement('div'); m.className = 'msg ' + who; m.innerHTML = html; log.appendChild(m); log.scrollTop = log.scrollHeight; }
   function ask(q) { add(esc(q), 'me'); setTimeout(function () { add(answer(q), 'bot'); }, 250); }
-  ['How much is a ride?', 'Senior Center to Falmouth Hospital', 'Who qualifies?', 'How do I book?', 'For organizations', 'Wheelchair help', 'Hours'].forEach(function (c) {
+  ['How much is a ride?', 'Senior Center to Falmouth Hospital', 'Who qualifies?', 'How do I book?', 'For organizations', 'Help with bags', 'Reservations'].forEach(function (c) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.addEventListener('click', function () { ask(c); }); chips.appendChild(b);
   });
   var greeted = false;
-  function open(v) { box.classList.toggle('open', v); launch.hidden = v; launch.setAttribute('aria-expanded', String(v)); if (v) { if (!greeted) { greeted = true; add('Hi! I am the Cape Island Transport ride helper. Ask me about prices, places we go, hours, who qualifies or how to book.', 'bot'); } input.focus(); } else launch.focus(); }
+  function open(v) { box.classList.toggle('open', v); launch.hidden = v; launch.setAttribute('aria-expanded', String(v)); if (v) { if (!greeted) { greeted = true; add('Hi! I am the Cape Island Transport ride helper. Ask me about prices, places we go, reservations, who qualifies or how to book.', 'bot'); } input.focus(); } else launch.focus(); }
   launch.addEventListener('click', function () { open(true); });
   box.querySelector('header button').addEventListener('click', function () { open(false); });
   box.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });

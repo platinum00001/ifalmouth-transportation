@@ -13,11 +13,14 @@
 
   function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
 
+  var MIN_FARE = 10.0; // $10 minimum fare per ride, standard and discounted
+
   function fare(miles, insecure) {
     var m = Math.max(0, Number(miles) || 0);
-    var full = round2(BASE + PER_MILE * m);
-    var discounted = round2(full * (1 - TI_DISCOUNT));
-    return { miles: m, full: full, discounted: discounted, total: insecure ? discounted : full, discountApplied: !!insecure };
+    var raw = round2(BASE + PER_MILE * m);
+    var full = Math.max(MIN_FARE, raw);
+    var discounted = Math.max(MIN_FARE, round2(raw * (1 - TI_DISCOUNT)));
+    return { miles: m, full: full, discounted: discounted, total: insecure ? discounted : full, discountApplied: !!insecure, minimumApplied: (insecure ? discounted : full) === MIN_FARE && (insecure ? round2(raw * (1 - TI_DISCOUNT)) : raw) < MIN_FARE };
   }
 
   function haversineMiles(a, b) {
