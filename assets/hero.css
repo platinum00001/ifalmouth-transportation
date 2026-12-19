@@ -35,3 +35,15 @@
 }
 @media (min-width:768px){.ifh__stage{display:contents}}
 @media (prefers-reduced-motion:reduce){.ifh__media video{display:none!important}.ifh__panel{animation:none!important;opacity:1;transform:none}.ifh .ifh-ticker__item{transition:none}}
+/* v3: keep the mobile hero card compact now that Text sits beside Call, so the header below is not pushed under the chat button */
+@media (max-width:767px){
+  .ifh__ctas{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .ifh__ctas .btn{padding-left:10px;padding-right:10px;gap:7px}
+  .ifh__ctas .btn-sun{grid-column:1/-1}
+}
+@media (max-width:480px){
+  .ifh__ctas .btn{font-size:.92rem;padding-left:6px;padding-right:6px;gap:5px;white-space:nowrap}
+  .ifh__ctas .btn svg{width:18px;height:18px}
+}
+/* v3b: desktop hero card — keep Book / Call / Text / See prices on one row with compact Call + Text */
+@media (min-width:768px){.ifh__panel{max-width:640px}.ifh__ctas{flex-wrap:nowrap;gap:8px}.ifh__ctas .btn{white-space:nowrap}.ifh__ctas .btn-sun,.ifh__ctas .btn-outline{padding-left:18px;padding-right:18px}}

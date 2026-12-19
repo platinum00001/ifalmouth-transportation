@@ -277,3 +277,84 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:3px sol
 .fe-note,.fe-fine{font-size:.88rem;opacity:.8}
 .fe-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:640px){.fe-grid{grid-template-columns:1fr}.fe-card{padding:20px 16px}.fe-go{width:100%}}
+
+/* Call / Text contact buttons (Text opens the SMS app: sms:+17742475263) */
+.hdr-tools{margin-left:auto}
+.hdr-contact{display:flex;align-items:center;gap:8px}
+.hdr-contact__btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;font-size:.92rem;line-height:1;white-space:nowrap}
+.hdr-contact__btn svg{width:18px;height:18px;flex:none}
+.hdr-contact__btn:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.hdr-contact__btn--text{background:var(--sun);border-color:var(--sun);color:var(--night)}
+.hdr-contact__btn--text:hover{background:var(--sun-2);border-color:var(--sun-2)}
+.nav-contact{display:none}
+.btn-text svg{flex:none}
+.foot-text,.meta-text{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:3px 11px;border-radius:999px;font-weight:700;text-decoration:none;line-height:1.3;vertical-align:middle}
+.foot-text{border:1.5px solid rgba(255,200,69,.7);color:var(--sun)!important}
+.foot-text:hover{background:var(--sun);color:var(--night)!important}
+.meta-text{border:1.5px solid var(--navy);color:var(--navy)}
+.meta-text svg,.foot-text svg{width:15px;height:15px;flex:none}
+.ifh__meta .meta-text{margin-left:4px}
+@media (min-width:981px){
+  .nav a.navlink{white-space:nowrap}
+  .nav .btn{white-space:nowrap}
+}
+@media (min-width:981px) and (max-width:1320px){.site-header .wrap{gap:10px}.nav a.navlink{padding:10px 8px;font-size:.88rem}.nav ul{gap:0}.hdr-contact{gap:6px}.hdr-contact__btn{padding:8px 11px;font-size:.88rem}.nav .btn{padding:9px 14px}}
+@media (max-width:980px){
+  .nav-contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .nav-contact .btn{margin:0;min-height:56px;font-size:1rem;padding:10px 12px}
+  .btn-outline-light{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+  .btn-outline-light:hover{background:rgba(255,255,255,.1)}
+  .actionbar{grid-template-columns:1fr 1fr 1fr}
+  .actionbar .btn{padding:10px 8px;font-size:1.02rem;gap:6px}
+}
+@media (max-width:640px){
+  .hdr-contact{gap:6px}
+  .hdr-contact__btn{width:44px;padding:0;gap:0}
+  .hdr-contact__btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .hdr-contact__btn svg{width:20px;height:20px}
+  .hdr-tools{gap:6px}
+  .site-header .wrap{gap:8px}
+  .brand{gap:8px}
+  .brand img{height:40px;width:40px}
+  .brand b{font-size:1.08rem}
+}
+@media (max-width:340px){.brand b{font-size:.98rem}.brand i{letter-spacing:.22em}}
+@media (max-width:420px){.ifh__meta{font-size:.8rem}.ifh__meta .meta-text{padding:2px 9px}}
+
+/* v3b: compact Call + Text pair everywhere (both buttons share one compact size) */
+.btn[data-tel],.btn[data-sms]{min-height:44px;padding:8px 16px;font-size:.92rem;gap:7px}
+.btn[data-tel] svg,.btn[data-sms] svg{width:18px;height:18px}
+.btn.btn-lg[data-tel],.btn.btn-lg[data-sms]{min-height:46px;padding:9px 18px;font-size:.95rem}
+.hdr-contact{gap:6px}
+.hdr-contact__btn{min-height:36px;padding:5px 11px;font-size:.84rem;gap:5px}
+.hdr-contact__btn svg{width:16px;height:16px}
+@media (min-width:981px) and (max-width:1320px){.hdr-contact__btn{padding:5px 9px;font-size:.82rem}}
+@media (max-width:980px){
+  .nav-contact .btn[data-tel],.nav-contact .btn[data-sms]{min-height:46px;font-size:.95rem;padding:8px 12px}
+  .actionbar{padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .actionbar .btn[data-tel],.actionbar .btn[data-sms]{min-height:48px;font-size:.98rem;padding:8px 6px}
+  .actionbar .btn{min-height:48px}
+}
+@media (max-width:767px){
+  .ifh__ctas .btn[data-tel],.ifh__ctas .btn[data-sms]{min-height:44px;padding:8px 8px;font-size:.92rem}
+}
+@media (max-width:640px){
+  .hdr-contact__btn{width:40px;min-height:40px;height:40px}
+  .hdr-contact__btn svg{width:18px;height:18px}
+}
+
+/* v3b: with Call + Text in the header, the full desktop nav needs ~1180px; use the menu layout from 981 to 1199px */
+@media (min-width:981px) and (max-width:1199px){
+  .burger{display:inline-flex;align-items:center;justify-content:center}
+  .nav{position:fixed;top:var(--hdr);left:0;right:0;bottom:0;background:var(--night);flex-direction:column;align-items:stretch;padding:18px 22px 120px;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;visibility:hidden}
+  .nav.open{transform:none;visibility:visible}
+  .nav ul{flex-direction:column;align-items:stretch}
+  .nav a.navlink{font-size:1.2rem;padding:16px 8px;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0}
+  .nav a.navlink[aria-current="page"]{box-shadow:none}
+  .nav .btn{margin:18px 0 0}
+  body.nav-open{overflow:hidden}
+  .nav-contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .nav-contact .btn{margin:0;min-height:46px;font-size:.95rem;padding:8px 12px}
+  .btn-outline-light{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+}
+.ct-pair{display:inline-flex;gap:8px;vertical-align:middle;white-space:nowrap}

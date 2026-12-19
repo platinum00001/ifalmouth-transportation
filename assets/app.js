@@ -74,6 +74,21 @@
   function val(f, n) { var el = f.elements[n]; if (!el) return null; var v = (el.value || '').trim(); return v === '' ? null : v; }
   function status(f, ok, html) { var s = $('.form-status', f); s.className = 'form-status ' + (ok ? 'ok' : 'err'); s.innerHTML = html; s.setAttribute('tabindex', '-1'); s.focus(); }
 
+
+  /* Background email through FormSubmit AJAX. Never opens a mail client and never shows the address on the page. */
+  function emailTeam(subject, fields) {
+    if (!C.bookingEmail) return Promise.resolve(false);
+    var body = Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields);
+    if (C.bookingEmailCc) body._cc = C.bookingEmailCc;
+    /* URL-encoded body keeps this a "simple" cross-origin POST (no CORS preflight); FormSubmit still answers with JSON. */
+    var form = new URLSearchParams();
+    Object.keys(body).forEach(function (k) { form.append(k, body[k] == null ? '' : String(body[k])); });
+    return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(C.bookingEmail), {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: form.toString()
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && String(j.success) !== 'false'; }); }, function () { return false; });
+  }
+  function yn(v) { return v ? 'Yes' : 'No'; }
+
   /* booking form */
   var bf = $('#book-form');
   if (bf) {
@@ -108,11 +123,28 @@
       };
       if (!row.pickup || !row.dropoff) { status(bf, false, 'Please type the pickup and drop-off address.'); return; }
       var btn = $('button[type=submit]', bf); btn.disabled = true; btn.textContent = 'Sending…';
-      save('ifal_ride_requests', row).then(function () {
-        status(bf, true, 'Thank you, ' + row.rider_name.split(' ')[0] + '! Your ride request was received. We will call or text <b>' + row.phone + '</b> to confirm the time and price. Questions? Call <a href="tel:' + C.phoneTel + '">' + C.phoneDisplay + '</a>.');
-        bf.reset(); upd();
-      }).catch(function () {
-        status(bf, false, 'Sorry, the request did not go through. Please call or text <a href="tel:' + C.phoneTel + '">' + C.phoneDisplay + '</a> and we will book it for you.');
+      var stored = save('ifal_ride_requests', row).then(function () { return true; }, function () { return false; });
+      var emailed = emailTeam('New ride request: ' + row.rider_name + ' on ' + row.ride_date, {
+        'Rider name': row.rider_name, 'Phone': row.phone, 'Email': row.email || '',
+        'Pickup': row.pickup, 'Drop-off': row.dropoff, 'Date': row.ride_date, 'Pickup time': row.ride_time,
+        'Round trip': yn(row.round_trip), 'Riders': row.passengers, 'Help requested': row.needs || '',
+        'Trip mainly for': row.eligibility || '', 'Payment': row.pay_method || '', 'Organization code': row.org_code || '',
+        'Notes': row.notes || '', 'Price shown': (qbox && qbox.innerText) || ''
+      });
+      Promise.all([stored, emailed]).then(function (res) {
+        if (res[0] || res[1]) {
+          var esc2 = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+          var summary = '<ul class="booking-summary" style="margin:10px 0 6px 18px;padding:0">' +
+            '<li><b>Pickup:</b> ' + esc2(row.pickup) + '</li>' +
+            '<li><b>Drop-off:</b> ' + esc2(row.dropoff) + '</li>' +
+            '<li><b>When:</b> ' + esc2(row.ride_date) + ' at ' + esc2(row.ride_time) + (row.round_trip ? ' (round trip)' : '') + '</li>' +
+            '<li><b>Riders:</b> ' + esc2(row.passengers) + '</li></ul>';
+          status(bf, true, 'Thank you, ' + esc2(row.rider_name.split(' ')[0]) + '! Your ride request was received.' + summary +
+            'Our team will call or text <b>' + esc2(row.phone) + '</b> to confirm the time and price. Your ride is booked once we confirm it. Questions? Call <a href="tel:' + C.phoneTel + '">' + C.phoneDisplay + '</a> or text <a href="sms:' + C.smsTel + '">' + C.phoneDisplay + '</a>.');
+          bf.reset(); upd();
+        } else {
+          status(bf, false, 'Sorry, the request did not go through. Please call or text <a href="tel:' + C.phoneTel + '">' + C.phoneDisplay + '</a> and we will book it for you.');
+        }
       }).then(function () { btn.disabled = false; btn.textContent = 'Request my ride'; });
     });
   }
@@ -130,7 +162,14 @@
       grant_name: val(of, 'grant_name'), reporting_needs: val(of, 'reporting_needs'), notes: val(of, 'notes')
     };
     var btn = $('button[type=submit]', of); btn.disabled = true; btn.textContent = 'Sending…';
-    save('ifal_org_requests', row).then(function () {
+    var orgStored = save('ifal_org_requests', row).then(function () { return true; }, function () { return false; });
+    var orgEmailed = emailTeam('New organization account request: ' + row.org_name, {
+      'Organization': row.org_name, 'Type': row.org_type || '', 'Contact': row.contact_name || '', 'Title': row.contact_title || '',
+      'Email': row.email || '', 'Phone': row.phone || '', 'Town': row.town || '', 'Estimated rides/month': row.est_rides_per_month || '',
+      'Billing': row.billing || '', 'Grant funded': row.grant_funded == null ? '' : yn(row.grant_funded), 'Grant': row.grant_name || '',
+      'Reporting needs': row.reporting_needs || '', 'Notes': row.notes || ''
+    });
+    Promise.all([orgStored, orgEmailed]).then(function (res) { if (!(res[0] || res[1])) throw new Error('not delivered'); }).then(function () {
       status(of, true, 'Thank you! We received the request for <b>' + row.org_name.replace(/</g, '&lt;') + '</b>. We will reach out within 2 business days to set up your organization account.');
       of.reset();
     }).catch(function () {

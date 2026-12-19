@@ -9,7 +9,7 @@ window.IFAL = {
   logoSrc: 'img/logo.svg',
   reservation: 'Rides by reservation only, booked at least 24 hours in advance.',
   bookAhead: 'Rides are by reservation only, booked at least 24 hours in advance.',
-  minFare: 15,
+  minFare: 10,
 
   /* Square: same pattern as capeislandcafe.com (one payment link, customer enters the confirmed fare).
      INTERIM: this is the Cape Island Café catering payment link (square.link/u/9xzoenw8), used because James asked
@@ -18,6 +18,12 @@ window.IFAL = {
   payIsInterim: true,
   /* Optional exact Square links per ride (key = route id in assets/data.js, e.g. 'coa-fhosp'). Empty = use payUrl. */
   routePayLinks: {},
+
+  /* Background booking email (FormSubmit AJAX, no mail app opens, no email address shown to riders).
+     First-ever submission makes FormSubmit send a one-time activation email to bookingEmail; click it once to start delivery.
+     bookingEmailCc: optional extra address(es), comma-separated. */
+  bookingEmail: 'capeislandllc@gmail.com',
+  bookingEmailCc: '',
 
   /* Supabase (shared "james-sites" project). Publishable key is public-safe; tables are insert-only for the public. */
   supabaseUrl: 'https://oiousqgzqcjanikglkxl.supabase.co',
