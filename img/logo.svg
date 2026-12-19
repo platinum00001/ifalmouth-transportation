@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Falmouth Transport">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e7c86"/><stop offset="1" stop-color="#0b2545"/></linearGradient></defs>
-<rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/>
-<path d="M8 46c8-6 16-6 24 0s16 6 24 0" fill="none" stroke="#ffc845" stroke-width="4" stroke-linecap="round"/>
-<path d="M8 54c8-5 16-5 24 0s16 5 24 0" fill="none" stroke="#7fd3da" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-<circle cx="32" cy="14" r="4.5" fill="#ffc845"/>
-<rect x="27.5" y="22" width="9" height="20" rx="4.5" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cape Island Transport">
+<defs><linearGradient id="cit-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13315c"/><stop offset="1" stop-color="#0b2545"/></linearGradient></defs>
+<rect x="1" y="1" width="62" height="62" rx="14" fill="url(#cit-bg)" stroke="#2f5585" stroke-width="1.5"/>
+<path fill="#ffffff" d="M7 38C8 23 18 12.5 32 12.5c10-.1 18.5 5 19.5 12.6.8 6-4.2 10.2-9 8.6-3.4-1.1-4.8-4.4-3.1-6.9 1.1-1.7 3.3-2.1 4.8-1.1-1.2-3.6-5.6-5.9-10.4-5.6-6.3.4-11.1 5.3-13.3 12.4L7 38z"/>
+<path d="M8 46.5c7-4.4 14.6-4.4 22 0s15 4.4 22 0" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M8 54.5c7-3.6 14.6-3.6 22 0s15 3.6 22 0" fill="none" stroke="#7fd3da" stroke-width="2.8" stroke-linecap="round" opacity=".85"/>
 </svg>

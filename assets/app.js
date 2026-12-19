@@ -1,4 +1,4 @@
-/* Falmouth Transport: site behavior (nav, text size, phone/pay links, rides filter, fare calculator, forms). No libraries. */
+/* Cape Island Transport: site behavior (nav, text size, phone/pay links, rides filter, fare calculator, forms). No libraries. */
 (function () {
   var C = window.IFAL || {}, D = window.IFAL_DATA || { stops: {}, routes: [], matrix: {} }, F = window.IFAL_FARE;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -61,7 +61,7 @@
     fillStops(ca); fillStops(cb); cb.selectedIndex = 1;
     var run = function () {
       var q = quote(ca.value, cb.value);
-      co.innerHTML = q ? 'Typical meter fare <s>' + money(q.typical) + '</s> · <b>Falmouth Transport ' + money(q.price) + '</b> one way <span class="save">Save ' + q.save + '%</span> · about ' + q.mi.toFixed(1) + ' miles' : 'Pick two different stops to see the price.';
+      co.innerHTML = q ? 'Typical meter fare <s>' + money(q.typical) + '</s> · <b>Cape Island Transport ' + money(q.price) + '</b> one way <span class="save">Save ' + q.save + '%</span> · about ' + q.mi.toFixed(1) + ' miles' : 'Pick two different stops to see the price.';
     };
     ca.addEventListener('change', run); cb.addEventListener('change', run); run();
     var cbk = $('#calc-book'); if (cbk) cbk.addEventListener('click', function () { location.href = 'book.html?from=' + ca.value + '&to=' + cb.value; });

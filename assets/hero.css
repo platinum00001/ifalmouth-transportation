@@ -1,4 +1,4 @@
-/* Falmouth Transport hero: looping video banner, adapted from the Cape Island Café banner (v2). Scoped to .ifh */
+/* Cape Island Transport hero: looping video banner, adapted from the Cape Island Café banner (v2). Scoped to .ifh */
 .ifh{--ifh-ease:cubic-bezier(.22,.7,.2,1);position:relative;overflow:hidden;isolation:isolate;aspect-ratio:2.4/1;min-height:380px;max-height:600px;width:100%;display:flex;align-items:center;justify-content:flex-start;padding:0 clamp(22px,4.5vw,72px);background:#bcd9e6;color:var(--ink)}
 .ifh__media{position:absolute;left:0;right:0;top:-10%;bottom:-10%;z-index:-2;will-change:transform}
 .ifh__media video,.ifh__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;display:block}

@@ -1,4 +1,4 @@
-# Falmouth Transport
+# Cape Island Transport
 
 Affordable door-to-door rides between known destinations in and around Falmouth, MA, priced up to 25% below the standard Town of Falmouth taxi meter. Forked in structure and polish from capeislandcafe.com (video banner, sticky header, sectioned layout, chat bubble, one-file Square link map), restyled with its own transport brand.
 
@@ -17,14 +17,13 @@ Affordable door-to-door rides between known destinations in and around Falmouth,
 | Hero video | `assets/hero/` (hero-desktop.mp4/.webm 1280x720, hero-mobile.mp4 720x540, posters) |
 
 ## Swap the logo
-A new navy/teal car-icon logo (from the flyer) will be provided. **Replace `img/logo.svg` (or `img/logo.png`) with the new logo.**
+The logo is a white curling ocean wave crest over two wave lines (lower line sea-teal) on a dark navy rounded square (#13315c to #0b2545, the site's navy palette). To change it, **replace `img/logo.svg` (or `img/logo.png`) with the new logo.**
 - Easiest: save the new logo as `img/logo.svg`, overwriting the old one. Every header, footer, chat bubble and the favicon pick it up.
 - PNG instead: add `img/logo.png` (square, at least 192x192, transparent background) and set `logoSrc: 'img/logo.png'` in `assets/config.js`.
 - Also regenerate `img/apple-touch-icon.png` (180x180) from the new logo.
-- The current mark is a stylized lowercase "i" from the old name, so it should be replaced when the new logo arrives.
 
 ## Repo name
-The brand is now Falmouth Transport. The repo and URL still say `ifalmouth-transportation` so the live link keeps working. The repo can be renamed later (GitHub redirects the repo, but the Pages URL changes, so update links when you do).
+The brand is now Cape Island Transport. The repo and URL still say `ifalmouth-transportation` so the live link keeps working. The repo can be renamed later (GitHub redirects the repo, but the Pages URL changes, so update links when you do).
 
 ## Swap the background video
 1. Export a muted 6–10 s seamless loop, 1280x720 MP4 (H.264), under ~5 MB. Optional: a WebM copy and a 4:3 mobile crop (720x540).
