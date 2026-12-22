@@ -9,7 +9,7 @@ Affordable rides between known destinations in and around Falmouth, MA, Up to 25
 ## Policies (updated Dec 19, 2026)
 - Brand: Cape Island Transport, with the navy/white wave crest logo (img/logo.svg).
 - Rides are by reservation only, booked at least 24 hours in advance. No operating hours are listed.
-- $10 minimum fare per ride, for listed rides and for the fare estimator (standard and 25% transportation-insecurity discount).
+- $10 minimum fare per ride, for listed rides and for the fare estimator (standard and 25% transportation-insecurity discount). The $10 fare is per ride, not per person, and we can take up to two people.
 - Drivers can help with bags if needed, but do not provide personal assistance.
 - Pricing is by distance only; the site does not mention charges based on time.
 

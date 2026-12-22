@@ -27,20 +27,49 @@
   }
   function routesFor(k) { return D.routes.filter(function (r) { return r.from === k || r.to === k; }); }
   function rline(r) { return '<li>' + esc(D.stops[r.from].s) + ' ↔ ' + esc(D.stops[r.to].s) + ': <b>' + money(r.price) + '</b>' + (r.typical > r.price ? ' <s>' + money(r.typical) + '</s>' : '') + '</li>'; }
+  var PER_RIDE_ANSWER = 'It is $10 per ride, not per person, and we can take up to two people.';
+  function asksPerRideOrRiders(t) {
+    var hasPhrase = function () { for (var i = 0; i < arguments.length; i++) if (t.indexOf(arguments[i]) > -1) return true; return false; };
+    if (hasPhrase(
+      'per person', 'each person', 'every person', 'per rider', 'each rider', 'per passenger', 'each passenger',
+      'apiece', 'per head',
+      '$10 each', '$10 a person', '10 dollars each', 'ten dollars each', '10 a person', 'dollars each',
+      'how many people', 'how many passengers', 'how many riders', 'how many persons',
+      'how many can ride', 'how many of us', 'how many can go', 'how many can come',
+      'two people', '2 people', 'two passengers', '2 passengers', 'two riders', '2 riders',
+      'two persons', '2 persons', 'two of us', '2 of us', 'both of us',
+      'second person', 'another person', 'extra person', 'additional person',
+      'second passenger', 'another passenger', 'extra passenger', 'additional passenger',
+      'is it per ride', 'is that per ride', 'per ride or per', 'per person or per ride',
+      'for two people', 'for 2 people', 'ride for two', 'ride for 2',
+      'do we each', 'does each', 'each pay', 'everyone pay', 'everybody pay'
+    )) return true;
+    if (/\b(?:can|could|take|fit|seat)\s+(?:up to\s+)?(?:2|two)\b/.test(t)) return true;
+    if (/\b(?:2|two)\s+(?:people|passengers|riders|persons|adults|of us)\b/.test(t)) return true;
+    if (/\b(?:people|passengers|riders|persons)\b/.test(t) && /\b(?:\$ ?10|10 dollars|ten dollars|fare|rate)\b/.test(t) && /\b(?:how many|per|each|both|two|2|every)\b/.test(t)) return true;
+    return false;
+  }
+  function quoteLine(stops) {
+    if (stops.length < 2) return '';
+    var q2 = window.IFAL_QUOTE && window.IFAL_QUOTE(stops[0], stops[1]);
+    if (!q2) return '';
+    return ' ' + esc(D.stops[stops[0]].n) + ' → ' + esc(D.stops[stops[1]].n) + ': <b>' + money(q2.price) + '</b> one way ' + (q2.typical > q2.price ? '(other transportation services ' + money(q2.typical) + ', save ' + q2.save + '%)' : '($10 minimum fare)') + '. Round trip is ' + money(q2.price * 2) + '. <a href="book.html?from=' + stops[0] + '&to=' + stops[1] + '">Book this ride →</a>';
+  }
   function answer(q) {
     var t = ' ' + q.toLowerCase().replace(/[’']/g, '') + ' ';
     var has = function () { for (var i = 0; i < arguments.length; i++) if (t.indexOf(arguments[i]) > -1) return true; return false; };
     var stops = findStops(t);
+    if (asksPerRideOrRiders(t.replace(/-/g, ' '))) return PER_RIDE_ANSWER + quoteLine(stops);
     if (has('human', 'person', 'agent', 'someone', 'call you', 'phone number', 'talk to') && !has('qualify')) return 'You can reach a real person here:' + handoff();
     if (has('nonprofit', 'organization', 'organisation', 'agency', 'sober', 'recovery', 'treatment', 'grant', 'case manager', 'invoice', 'partner', 'program'))
       return 'We work with nonprofits, sober homes, recovery and treatment programs and agencies. Your organization opens an account, approves its clients (first name or an ID number is enough), and books rides. We bill the organization or its grant monthly and send a usage report for grant reporting. <a href="organizations.html">Set up an organization account →</a>';
     if (stops.length >= 2) {
-      var q2 = window.IFAL_QUOTE && window.IFAL_QUOTE(stops[0], stops[1]);
-      if (q2) return esc(D.stops[stops[0]].n) + ' → ' + esc(D.stops[stops[1]].n) + ': <b>' + money(q2.price) + '</b> one way ' + (q2.typical > q2.price ? '(other transportation services ' + money(q2.typical) + ', save ' + q2.save + '%)' : '($10 minimum fare)') + '. Round trip is ' + money(q2.price * 2) + '. <a href="book.html?from=' + stops[0] + '&to=' + stops[1] + '">Book this ride →</a>';
+      var quoted = quoteLine(stops);
+      if (quoted) return quoted.replace(/^ /, '');
     }
     if (has('help with bags', 'bags', 'luggage', 'carry', 'service animal', 'assist', 'special needs', 'accommodat'))
       return 'Drivers can help with bags if needed, but do not provide personal assistance. Service animals are welcome.' + handoff();
-    if (has('qualify', 'eligib', 'who can', 'discount', 'low income', 'masshealth', 'insecur', 'no car', 'senior', 'veteran'))
+    if (has('qualify', 'qualifies', 'eligib', 'who can', 'discount', 'low income', 'masshealth', 'insecur', 'no car', 'senior', 'veteran'))
       return 'Our listed prices are open to everyone, and they are built for people who struggle to get around: seniors, people without a car, low-income riders and anyone going to medical appointments. You do not have to show papers to book a listed ride. <a href="eligibility.html">See who qualifies →</a>';
     if (stops.length === 1) {
       var rs = routesFor(stops[0]);
@@ -48,10 +77,10 @@
       return esc(D.stops[stops[0]].n) + ' is one of our known stops. Use the <a href="index.html#calculator">fare calculator</a> to price it from any other listed stop.';
     }
     if (has('price', 'cost', 'fare', 'how much', 'cheap', 'rate', '25', 'percent'))
-      return 'Up to 25% off other transportation services when booked 24 hours in advance. The minimum fare is $10 per ride, so short rides are $10. For example:<ul>' + D.routes.slice(0, 1).concat(D.routes.filter(function (r) { return r.id === 'coa-stopshop' || r.id === 'bus-ferry' || r.id === 'coa-dialysis'; })).map(rline).join('') + '</ul>Name two places (like "senior center to Falmouth Hospital") and I will price it.';
+      return 'Up to 25% off other transportation services when booked 24 hours in advance. The minimum fare is $10 per ride, so short rides are $10. ' + PER_RIDE_ANSWER + ' For example:<ul>' + D.routes.slice(0, 1).concat(D.routes.filter(function (r) { return r.id === 'coa-stopshop' || r.id === 'bus-ferry' || r.id === 'coa-dialysis'; })).map(rline).join('') + '</ul>Name two places (like "senior center to Falmouth Hospital") and I will price it.';
     if (has('route', 'where', 'destination', 'places', 'go to', 'stops', 'list'))
       return 'We run fixed-price rides between known places in and around Falmouth: Falmouth Hospital, Cape Cod Hospital, dialysis, the Community Health Center, CVS and Walgreens, Stop & Shop, Walmart, Mashpee Commons, the Woods Hole ferry, the Falmouth bus station, the Senior Center, the library, Gus Canty Center, Human Services and the Police Station. <a href="index.html#rides">See all rides →</a>';
-    if (has('minimum', 'min fare')) return 'The minimum fare is $10 per ride, including short trips.' + handoff();
+    if (has('minimum', 'min fare')) return 'The minimum fare is $10 per ride, including short trips. ' + PER_RIDE_ANSWER + handoff();
     if (has('hour', 'open', 'when', 'time', 'early', 'late', 'sunday', 'weekend', 'reserv', 'advance', 'ahead', 'same day', 'same-day')) return esc(C.bookAhead) + handoff();
     if (has('pay', 'square', 'card', 'cash', 'credit', 'debit'))
       return 'We confirm your ride first. Then you can pay by card with our secure Square payment link (you enter the confirmed fare), pay the driver with cash, or have it billed to your organization if you are referred by a partner program. <a href="pay.html">Payment options →</a>';
