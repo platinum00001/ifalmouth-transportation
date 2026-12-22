@@ -7,5 +7,6 @@ window.IFAL_DATA = {"stops":{"coa":{"n":"Falmouth Senior Center (Council on Agin
 window.IFAL_FARE = {
   typical: function (mi) { return Math.round((3 + Math.max(0, mi - 0.4) * 3.75) * 100) / 100; },
   minFare: 10,
+  maxRiders: 2,
   price: function (typ) { return Math.max(10, Math.ceil(typ * 0.75 * 4) / 4); } /* $10 minimum fare */
 };
