@@ -23,7 +23,7 @@ window.IFAL = {
      First-ever submission makes FormSubmit send a one-time activation email to bookingEmail; click it once to start delivery.
      bookingEmailCc: optional extra address(es), comma-separated. */
   bookingEmail: 'capeislandllc@gmail.com',
-  bookingEmailCc: '',
+  bookingEmailCc: 'jamessweetci@gmail.com',
 
   /* Supabase (shared "james-sites" project). Publishable key is public-safe; tables are insert-only for the public. */
   supabaseUrl: 'https://oiousqgzqcjanikglkxl.supabase.co',
